@@ -35,6 +35,169 @@
       overflow-x: hidden;
     }
 
+    /* بوابة الدخول الأمنية */
+    .security-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background:
+        radial-gradient(circle at center, rgba(220, 38, 38, 0.08) 0%, rgba(7, 8, 10, 0.98) 75%),
+        #07080a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .security-gate::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .security-gate.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-panel);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: 4px solid var(--accent-red);
+      border-radius: 14px;
+      padding: 32px 26px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.95);
+      text-align: center;
+    }
+
+    .gate-emblem {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      margin-bottom: 14px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.12);
+    }
+
+    .gate-title {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .gate-sub {
+      font-size: 0.85rem;
+      color: var(--accent-muted);
+      margin-bottom: 24px;
+    }
+
+    .gate-field {
+      text-align: right;
+      margin-bottom: 18px;
+    }
+
+    .gate-field label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    .input-status-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .input-status-row input {
+      flex: 1;
+      background: #07080a;
+      border: 1px solid var(--border-subtle);
+      color: #ffffff;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.98rem;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .input-status-row input:focus {
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .input-status-row input.valid-input {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 12px rgba(22, 163, 74, 0.22);
+    }
+
+    .check-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: #07080a;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #475569;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+
+    .check-badge.ok {
+      background: rgba(22, 163, 74, 0.18);
+      border-color: var(--accent-green);
+      color: #22c55e;
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.3);
+    }
+
+    .gate-enter-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: #1e2430;
+      color: #64748b;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: not-allowed;
+      transition: all 0.3s ease;
+    }
+
+    .gate-enter-btn.ready {
+      background: var(--accent-red);
+      border-color: #f87171;
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(220, 38, 38, 0.45);
+    }
+
+    .gate-enter-btn.ready:hover {
+      background: #b91c1c;
+    }
+
+    #siteContent.locked-blur {
+      display: none;
+    }
+
     header {
       position: fixed;
       top: 0;
@@ -596,185 +759,279 @@
 </head>
 <body>
 
-  <header>
-    <div class="brand-mini">
-      <img src="logo.jpg" alt="شعار قوات دلتا فورس" />
-      <span>قوات دلتا فورس | DLTA FORS</span>
-    </div>
-    <span class="classified-badge">سري للغاية // CLASSIFIED</span>
-  </header>
+  <!-- واجهة التحقق وكلمة السر -->
+  <div class="security-gate" id="securityGate">
+    <div class="gate-card">
+      <img src="logo.jpg" alt="DLTA FORS" class="gate-emblem" />
+      <h2 class="gate-title">كلمة السر للدخول</h2>
+      <p class="gate-sub">منطقة محظورة — يرجى إدخال بيانات التصريح الأمني</p>
 
-  <section class="hero">
-    <div class="emblem-wrapper">
-      <img src="logo.jpg" alt="شعار قوات دلتا فورس" />
-    </div>
-    <div class="hero-tag">COVERT INTELLIGENCE &amp; SPECIAL OPERATIONS</div>
-    <h1 class="hero-title">قـوات دلـتـا فـورس</h1>
-    <div class="hero-subtitle">DLTA FORS</div>
-    <a href="#briefing" class="scroll-btn">الاطلاع على ميثاق الانضمام والتكليف</a>
-  </section>
-
-  <section id="briefing" class="briefing-section">
-    <div class="container">
-      <div class="dossier-card">
-        <div class="dossier-header">
-          <h2>برقية قبول وتكليف رسمي</h2>
-          <span class="clearance-code">LEVEL-5 // EYES ONLY</span>
+      <div class="gate-field">
+        <label for="gatePassInput">كلمة السر</label>
+        <div class="input-status-row">
+          <input type="text" id="gatePassInput" placeholder="أدخل رمز التصريح..." autocomplete="off" oninput="validateGateInputs()" />
+          <div class="check-badge" id="passCheckBadge">✕</div>
         </div>
+      </div>
 
-        <p class="welcome-text">
-          أهلاً بك في <strong>قوات دلتا فورس (DLTA FORS)</strong>، ومباركٌ لك اجتياز الفرز الأمني وقبولك رسمياً ضمن نخبة القوات الخاصة والاستخبارات السرية.
-        </p>
+      <div class="gate-field">
+        <label for="gateDltaInput">الـ DLTA الخاص بك</label>
+        <div class="input-status-row">
+          <input type="text" id="gateDltaInput" placeholder="أدخل رمز الـ DLTA..." autocomplete="off" oninput="validateGateInputs()" />
+          <div class="check-badge" id="dltaCheckBadge">✕</div>
+        </div>
+      </div>
 
-        <div class="rules-grid">
-          <div class="rule-box">
-            <h3>🎯 المهمة والمرجعية القيادية</h3>
-            <p>
-              تتمثل مهام هذه القوة في تنفيذ أوامر القيادة العليا ممثلةً بـ <strong>معالي وزير الداخلية</strong> فقط لا غير، بدقةٍ وسريةٍ وحسمٍ تام.
-            </p>
+      <button class="gate-enter-btn" id="gateEnterBtn" onclick="enterPortal()" disabled>الدخول للموقع</button>
+    </div>
+  </div>
+
+  <!-- محتوى الموقع الرئيسي -->
+  <div id="siteContent" class="locked-blur">
+    <header>
+      <div class="brand-mini">
+        <img src="logo.jpg" alt="شعار قوات دلتا فورس" />
+        <span>قوات دلتا فورس | DLTA FORS</span>
+      </div>
+      <span class="classified-badge">سري للغاية // CLASSIFIED</span>
+    </header>
+
+    <section class="hero">
+      <div class="emblem-wrapper">
+        <img src="logo.jpg" alt="شعار قوات دلتا فورس" />
+      </div>
+      <div class="hero-tag">COVERT INTELLIGENCE &amp; SPECIAL OPERATIONS</div>
+      <h1 class="hero-title">قـوات دلـتـا فـورس</h1>
+      <div class="hero-subtitle">DLTA FORS</div>
+      <a href="#briefing" class="scroll-btn">الاطلاع على ميثاق الانضمام والتكليف</a>
+    </section>
+
+    <section id="briefing" class="briefing-section">
+      <div class="container">
+        <div class="dossier-card">
+          <div class="dossier-header">
+            <h2>برقية قبول وتكليف رسمي</h2>
+            <span class="clearance-code">LEVEL-5 // EYES ONLY</span>
           </div>
 
-          <div class="rule-box">
-            <h3>🕵️‍♂️ السرية والهوية المخفية</h3>
-            <p>
-              بمجرد انضمامك إلى هذه القوة، تُعدّ جميع بياناتك وهويتك الرسمية مخفيةً ومشفّرة بالكامل، ويُمنع منعاً باتاً إخراج أو تداول أي معلومة تخص قوات دلتا فورس.
-            </p>
-          </div>
-        </div>
-
-        <div class="warning-box">
-          <h3>⚠️ تحذير أمني صارم</h3>
-          <p>
-            في حال قيامك بكشف هويتك أو الإفصاح عن انتمائك إلى هذه القوة لأي جهةٍ كانت، فسيتم فصلك فوراً وتنفيذ إجراءات الإخفاء التام بحقك دون أي تهاون.
+          <p class="welcome-text">
+            أهلاً بك في <strong>قوات دلتا فورس (DLTA FORS)</strong>، ومباركٌ لك اجتياز الفرز الأمني وقبولك رسمياً ضمن نخبة القوات الخاصة والاستخبارات السرية.
           </p>
+
+          <div class="rules-grid">
+            <div class="rule-box">
+              <h3>🎯 المهمة والمرجعية القيادية</h3>
+              <p>
+                تتمثل مهام هذه القوة في تنفيذ أوامر القيادة العليا ممثلةً بـ <strong>معالي وزير الداخلية</strong> فقط لا غير، بدقةٍ وسريةٍ وحسمٍ تام.
+              </p>
+            </div>
+
+            <div class="rule-box">
+              <h3>🕵️‍♂️ السرية والهوية المخفية</h3>
+              <p>
+                بمجرد انضمامك إلى هذه القوة، تُعدّ جميع بياناتك وهويتك الرسمية مخفيةً ومشفّرة بالكامل، ويُمنع منعاً باتاً إخراج أو تداول أي معلومة تخص قوات دلتا فورس.
+              </p>
+            </div>
+          </div>
+
+          <div class="warning-box">
+            <h3>⚠️ تحذير أمني صارم</h3>
+            <p>
+              في حال قيامك بكشف هويتك أو الإفصاح عن انتمائك إلى هذه القوة لأي جهةٍ كانت، فسيتم فصلك فوراً وتنفيذ إجراءات الإخفاء التام بحقك دون أي تهاون.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="command-dock" id="commandDock">
+      <div class="container">
+        <div class="dock-title">مركز القيادة والعمليات السرية</div>
+        <div class="dock-grid">
+          <button class="tactical-btn" onclick="openModal('rulesModal')">
+            <span class="btn-icon">📜</span>
+            <span>قوانين الفرقة</span>
+            <span class="btn-sub">الدستور والضوابط العسكرية</span>
+          </button>
+
+          <button class="tactical-btn" onclick="openModal('announcementsModal')">
+            <span class="btn-icon">📢</span>
+            <span>إعلانات الفرقة</span>
+            <span class="btn-sub">البلاغات والأوامر الصادرة</span>
+          </button>
+
+          <button class="tactical-btn" id="notifToggleBtn" onclick="toggleNotifications()">
+            <span class="btn-icon" id="notifIcon">🔕</span>
+            <span id="notifLabel">تفعيل الإشعارات</span>
+            <span class="btn-sub" id="notifSub">اضغط لتلقي التنبيهات الفورية</span>
+          </button>
+
+          <button class="tactical-btn wanted-btn" onclick="openModal('wantedModal')">
+            <span class="btn-icon">🎯</span>
+            <span>المطلوبين</span>
+            <span class="btn-sub">قائمة الأهداف والملاحقين</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal-overlay" id="rulesModal" onclick="backdropClose(event, 'rulesModal')">
+      <div class="modal-box">
+        <div class="modal-head">
+          <h3>📜 قوانين وضوابط قوات دلتا فورس</h3>
+          <button class="close-modal" onclick="closeModal('rulesModal')">✕</button>
+        </div>
+        <div class="rule-box" style="text-align: center; padding: 36px 20px;">
+          <h3 style="justify-content: center; margin-bottom: 10px;">قيد الإعداد والتحديث القيادي</h3>
+          <p>سيتم إدراج لائحة القوانين الرسمية المعتمدة من معالي وزير الداخلية في هذا القسم قريباً.</p>
         </div>
       </div>
     </div>
-  </section>
 
-  <section class="command-dock" id="commandDock">
-    <div class="container">
-      <div class="dock-title">مركز القيادة والعمليات السرية</div>
-      <div class="dock-grid">
-        <button class="tactical-btn" onclick="openModal('rulesModal')">
-          <span class="btn-icon">📜</span>
-          <span>قوانين الفرقة</span>
-          <span class="btn-sub">الدستور والضوابط العسكرية</span>
-        </button>
+    <div class="modal-overlay" id="announcementsModal" onclick="backdropClose(event, 'announcementsModal')">
+      <div class="modal-box">
+        <div class="modal-head">
+          <h3>📢 إعلانات وبلاغات الفرقة</h3>
+          <button class="close-modal" onclick="closeModal('announcementsModal')">✕</button>
+        </div>
 
-        <button class="tactical-btn" onclick="openModal('announcementsModal')">
-          <span class="btn-icon">📢</span>
-          <span>إعلانات الفرقة</span>
-          <span class="btn-sub">البلاغات والأوامر الصادرة</span>
-        </button>
+        <div class="admin-action-bar">
+          <button class="primary-action-btn" onclick="toggleForm('annForm')">+ نشر إعلان جديد</button>
+          <div class="publish-form" id="annForm">
+            <input type="text" id="annTitleInput" placeholder="عنوان الإعلان أو البلاغ..." />
+            <textarea id="annBodyInput" rows="3" placeholder="نص الإعلان والتفاصيل..."></textarea>
+            <button class="primary-action-btn" onclick="publishAnnouncement()">اعتماد ونشر الإعلان</button>
+          </div>
+        </div>
 
-        <button class="tactical-btn" id="notifToggleBtn" onclick="toggleNotifications()">
-          <span class="btn-icon" id="notifIcon">🔕</span>
-          <span id="notifLabel">تفعيل الإشعارات</span>
-          <span class="btn-sub" id="notifSub">اضغط لتلقي التنبيهات الفورية</span>
-        </button>
-
-        <button class="tactical-btn wanted-btn" onclick="openModal('wantedModal')">
-          <span class="btn-icon">🎯</span>
-          <span>المطلوبين</span>
-          <span class="btn-sub">قائمة الأهداف والملاحقين</span>
-        </button>
+        <div class="feed-list" id="announcementsList">
+          <p style="color: var(--accent-muted); text-align: center;">جاري تحميل الإعلانات...</p>
+        </div>
       </div>
     </div>
-  </section>
 
-  <div class="modal-overlay" id="rulesModal" onclick="backdropClose(event, 'rulesModal')">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>📜 قوانين وضوابط قوات دلتا فورس</h3>
-        <button class="close-modal" onclick="closeModal('rulesModal')">✕</button>
-      </div>
-      <div class="rule-box" style="text-align: center; padding: 36px 20px;">
-        <h3 style="justify-content: center; margin-bottom: 10px;">قيد الإعداد والتحديث القيادي</h3>
-        <p>سيتم إدراج لائحة القوانين الرسمية المعتمدة من معالي وزير الداخلية في هذا القسم قريباً.</p>
+    <div class="modal-overlay" id="wantedModal" onclick="backdropClose(event, 'wantedModal')">
+      <div class="modal-box danger-top">
+        <div class="modal-head">
+          <h3>🎯 قائمة المطلوبين للعدالة</h3>
+          <button class="close-modal" onclick="closeModal('wantedModal')">✕</button>
+        </div>
+
+        <div class="admin-action-bar">
+          <button class="primary-action-btn" onclick="toggleForm('wantedForm')">+ إضافة مطلوب جديد</button>
+          <div class="publish-form" id="wantedForm">
+            <input type="text" id="wantedNameInput" placeholder="اسم المطلوب..." />
+            <input type="file" id="wantedFileInput" accept="image/*" />
+            <input type="text" id="wantedUrlInput" placeholder="أو ضع رابط صورة مباشر (اختياري)" />
+            <button class="primary-action-btn" onclick="publishWanted()">إدراج في قائمة المطلوبين</button>
+          </div>
+        </div>
+
+        <div class="wanted-grid" id="wantedList">
+          <p style="color: var(--accent-muted); text-align: center; grid-column: 1/-1;">جاري تحميل قائمة المطلوبين...</p>
+        </div>
       </div>
     </div>
+
+    <section class="gallery-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>العمليات الميدانية والتدخل الخاص</h2>
+          <p>وحدات النخبة — جاهزية على مدار الساعة</p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img src="op1.jpg" alt="مداهمة ليلية للقوات الخاصة" />
+            <div class="gallery-caption">الاقتحام الليلي الصامت</div>
+          </div>
+          <div class="gallery-item">
+            <img src="op2.jpg" alt="تجهيز تكتيكي لقوات التدخل" />
+            <div class="gallery-caption">وحدة التدخل الخاص والمراقبة</div>
+          </div>
+          <div class="gallery-item">
+            <img src="op3.jpg" alt="فريق العمليات الخاصة المسلح" />
+            <div class="gallery-caption">تأمين المواقع وتنفيذ المهام النوعية</div>
+          </div>
+          <div class="gallery-item">
+            <img src="op4.jpg" alt="تشكيل القوات الخاصة في الميدان" />
+            <div class="gallery-caption">الانتشار الميداني والردع السريع</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>جميع الحقوق محفوظة &copy; قيادة قوات دلتا فورس — تحت إشراف وزير الداخلية</div>
+      <span class="admin-trigger" id="adminTrigger" onclick="toggleAdminAuth()">[ دخول القيادة ]</span>
+    </footer>
   </div>
-
-  <div class="modal-overlay" id="announcementsModal" onclick="backdropClose(event, 'announcementsModal')">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>📢 إعلانات وبلاغات الفرقة</h3>
-        <button class="close-modal" onclick="closeModal('announcementsModal')">✕</button>
-      </div>
-
-      <div class="admin-action-bar">
-        <button class="primary-action-btn" onclick="toggleForm('annForm')">+ نشر إعلان جديد</button>
-        <div class="publish-form" id="annForm">
-          <input type="text" id="annTitleInput" placeholder="عنوان الإعلان أو البلاغ..." />
-          <textarea id="annBodyInput" rows="3" placeholder="نص الإعلان والتفاصيل..."></textarea>
-          <button class="primary-action-btn" onclick="publishAnnouncement()">اعتماد ونشر الإعلان</button>
-        </div>
-      </div>
-
-      <div class="feed-list" id="announcementsList">
-        <p style="color: var(--accent-muted); text-align: center;">جاري تحميل الإعلانات...</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-overlay" id="wantedModal" onclick="backdropClose(event, 'wantedModal')">
-    <div class="modal-box danger-top">
-      <div class="modal-head">
-        <h3>🎯 قائمة المطلوبين للعدالة</h3>
-        <button class="close-modal" onclick="closeModal('wantedModal')">✕</button>
-      </div>
-
-      <div class="admin-action-bar">
-        <button class="primary-action-btn" onclick="toggleForm('wantedForm')">+ إضافة مطلوب جديد</button>
-        <div class="publish-form" id="wantedForm">
-          <input type="text" id="wantedNameInput" placeholder="اسم المطلوب..." />
-          <input type="file" id="wantedFileInput" accept="image/*" />
-          <input type="text" id="wantedUrlInput" placeholder="أو ضع رابط صورة مباشر (اختياري)" />
-          <button class="primary-action-btn" onclick="publishWanted()">إدراج في قائمة المطلوبين</button>
-        </div>
-      </div>
-
-      <div class="wanted-grid" id="wantedList">
-        <p style="color: var(--accent-muted); text-align: center; grid-column: 1/-1;">جاري تحميل قائمة المطلوبين...</p>
-      </div>
-    </div>
-  </div>
-
-  <section class="gallery-section">
-    <div class="container">
-      <div class="section-title">
-        <h2>العمليات الميدانية والتدخل الخاص</h2>
-        <p>وحدات النخبة — جاهزية على مدار الساعة</p>
-      </div>
-
-      <div class="gallery-grid">
-        <div class="gallery-item">
-          <img src="op1.jpg" alt="مداهمة ليلية للقوات الخاصة" />
-          <div class="gallery-caption">الاقتحام الليلي الصامت</div>
-        </div>
-        <div class="gallery-item">
-          <img src="op2.jpg" alt="تجهيز تكتيكي لقوات التدخل" />
-          <div class="gallery-caption">وحدة التدخل الخاص والمراقبة</div>
-        </div>
-        <div class="gallery-item">
-          <img src="op3.jpg" alt="فريق العمليات الخاصة المسلح" />
-          <div class="gallery-caption">تأمين المواقع وتنفيذ المهام النوعية</div>
-        </div>
-        <div class="gallery-item">
-          <img src="op4.jpg" alt="تشكيل القوات الخاصة في الميدان" />
-          <div class="gallery-caption">الانتشار الميداني والردع السريع</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div>جميع الحقوق محفوظة &copy; قيادة قوات دلتا فورس — تحت إشراف وزير الداخلية</div>
-    <span class="admin-trigger" id="adminTrigger" onclick="toggleAdminAuth()">[ دخول القيادة ]</span>
-  </footer>
 
   <script>
+    // ==========================================
+    // نظام بوابة الدخول وكلمات السر
+    // ==========================================
+    const ALLOWED_PASSWORDS = new Set([
+      "XDLF-DLTA-FORS-001-NNBANJW22",
+      "XTYU-DLTA-FORS-002-GFAHWHH87",
+      "XJDF-DLTA-FORS-003-SYOLBQP53",
+      "XVSK-DLTA-FORS-004-QUEIOVD29",
+      "XALP-DLTA-FORS-005-VERTRWE46",
+      "XPOL-DLTA-FORS-006-XYTRDGV85",
+      "XOKO-DLTA-FORS-007-MOLKURT98",
+      "XCVG-DLTA-FORS-008-QWWEWAS34",
+      "XLKM-DLTA-FORS-009-DFDFNJT09",
+      "XHJI-DLTA-FORS-010-ERTYIOV20"
+    ]);
+
+    function validateGateInputs() {
+      const passVal = document.getElementById("gatePassInput").value.trim().toUpperCase();
+      const dltaRaw = document.getElementById("gateDltaInput").value.trim().replace(/\s+/g, "");
+
+      const isPassValid = ALLOWED_PASSWORDS.has(passVal);
+      const isDltaValid = dltaRaw === "لايوجد";
+
+      const passInput = document.getElementById("gatePassInput");
+      const passBadge = document.getElementById("passCheckBadge");
+      if (isPassValid) {
+        passInput.classList.add("valid-input");
+        passBadge.classList.add("ok");
+        passBadge.textContent = "✔";
+      } else {
+        passInput.classList.remove("valid-input");
+        passBadge.classList.remove("ok");
+        passBadge.textContent = "✕";
+      }
+
+      const dltaInput = document.getElementById("gateDltaInput");
+      const dltaBadge = document.getElementById("dltaCheckBadge");
+      if (isDltaValid) {
+        dltaInput.classList.add("valid-input");
+        dltaBadge.classList.add("ok");
+        dltaBadge.textContent = "✔";
+      } else {
+        dltaInput.classList.remove("valid-input");
+        dltaBadge.classList.remove("ok");
+        dltaBadge.textContent = "✕";
+      }
+
+      const enterBtn = document.getElementById("gateEnterBtn");
+      if (isPassValid && isDltaValid) {
+        enterBtn.disabled = false;
+        enterBtn.classList.add("ready");
+      } else {
+        enterBtn.disabled = true;
+        enterBtn.classList.remove("ready");
+      }
+    }
+
+    function enterPortal() {
+      const enterBtn = document.getElementById("gateEnterBtn");
+      if (enterBtn.disabled) return;
+      document.getElementById("securityGate").classList.add("unlocked");
+      document.getElementById("siteContent").classList.remove("locked-blur");
+    }
+
     // ==========================================
     // إعدادات الربط السحابي (JSONBin.io)
     // ==========================================
